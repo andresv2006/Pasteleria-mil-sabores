@@ -10,6 +10,7 @@ const cartCount = document.querySelector("#cart-count");
 const cartTotals = document.querySelector("#cart-totals");
 const cartMessage = document.querySelector("#cart-message");
 const clearCartButton = document.querySelector("#clear-cart");
+const checkoutLink = document.querySelector("#checkout-link");
 
 function leerCarrito() {
   try {
@@ -52,6 +53,9 @@ function renderizarCarrito() {
   cartCount.setAttribute("aria-label", `${unidades} productos en el carrito`);
   clearCartButton.disabled = carrito.length === 0;
   cartTotals.hidden = carrito.length === 0;
+  checkoutLink.setAttribute("aria-disabled", String(carrito.length === 0));
+  checkoutLink.tabIndex = carrito.length === 0 ? -1 : 0;
+  checkoutLink.classList.toggle("is-disabled", carrito.length === 0);
 
   if (carrito.length === 0) {
     cartItems.innerHTML = `
@@ -123,6 +127,10 @@ cartItems.addEventListener("click", event => {
 clearCartButton.addEventListener("click", () => {
   if (!leerCarrito().length || !window.confirm("¿Quieres vaciar el carrito?")) return;
   guardarCarrito([]);
+});
+
+checkoutLink.addEventListener("click", event => {
+  if (checkoutLink.getAttribute("aria-disabled") === "true") event.preventDefault();
 });
 
 window.addEventListener("storage", event => {

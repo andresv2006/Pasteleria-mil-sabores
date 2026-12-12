@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Completa los datos de entrega de tu pedido en Pastelería Mil Sabores.">
+  <title>Finalizar compra | Pastelería Mil Sabores</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./data/productos.js" defer></script>
+  <script src="./js/comprar.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar wrap">
+      <a class="brand" href="./index.html" aria-label="Pastelería Mil Sabores, inicio">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span class="brand-name">Mil Sabores<small>PASTELERÍA ARTESANAL</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="./index.html#inicio">Inicio</a>
+        <a href="./index.html#categorias">Categorías</a>
+        <a href="./index.html#productos">Productos</a>
+        <a href="./index.html#contacto">Contacto</a>
+      </nav>
+      <a class="cart-link" href="./carrito.html" aria-label="Volver al carrito de compras">
+        <span aria-hidden="true">♧</span> Carrito <b id="cart-count">0</b>
+      </a>
+    </div>
+  </header>
+
+  <main class="checkout-page wrap">
+    <p class="eyebrow">CASI LISTO</p>
+    <h1>Datos y entrega</h1>
+    <p class="cart-intro">Completa tus datos y dinos cómo prefieres recibir tu pedido.</p>
+
+    <div class="checkout-layout" id="checkout-content">
+      <form class="checkout-form" id="checkout-form" novalidate>
+        <section class="checkout-section" aria-labelledby="customer-title">
+          <p class="eyebrow">1 · TUS DATOS</p>
+          <h2 id="customer-title">Información de contacto</h2>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
+              <input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="100" required aria-describedby="nombre-error">
+              <small class="field-error" id="nombre-error"></small>
+            </div>
+            <div class="form-field">
+              <label for="apellidos">Apellidos <span aria-hidden="true">*</span></label>
+              <input id="apellidos" name="apellidos" type="text" autocomplete="family-name" maxlength="100" required aria-describedby="apellidos-error">
+              <small class="field-error" id="apellidos-error"></small>
+            </div>
+            <div class="form-field form-field-wide">
+              <label for="correo">Correo electrónico <span aria-hidden="true">*</span></label>
+              <input id="correo" name="correo" type="email" autocomplete="email" maxlength="100" required aria-describedby="correo-error">
+              <small class="field-error" id="correo-error"></small>
+            </div>
+          </div>
+        </section>
+
+        <fieldset class="checkout-section delivery-section">
+          <legend class="eyebrow">2 · CÓMO RECIBIR</legend>
+          <h2>Elige una opción de entrega</h2>
+          <div class="delivery-options">
+            <label class="delivery-option" for="retiro">
+              <input id="retiro" name="entrega" type="radio" value="retiro" required>
+              <span><strong>Retiro en tienda</strong><small>Sin costo · Coordinaremos el horario por correo</small></span>
+            </label>
+            <label class="delivery-option" for="despacho">
+              <input id="despacho" name="entrega" type="radio" value="despacho" required>
+              <span><strong>Despacho a domicilio</strong><small>$2.990 · Envío dentro de la Región Metropolitana</small></span>
+            </label>
+          </div>
+          <small class="field-error" id="entrega-error"></small>
+
+          <div class="form-grid address-fields" id="address-fields" hidden>
+            <div class="form-field form-field-wide">
+              <label for="direccion">Calle y número <span aria-hidden="true">*</span></label>
+              <input id="direccion" name="direccion" type="text" autocomplete="street-address" maxlength="150" aria-describedby="direccion-error">
+              <small class="field-error" id="direccion-error"></small>
+            </div>
+            <div class="form-field">
+              <label for="region">Región <span aria-hidden="true">*</span></label>
+              <select id="region" name="region" aria-describedby="region-error">
+                <option value="">Selecciona tu región</option>
+                <option>Arica y Parinacota</option><option>Tarapacá</option><option>Antofagasta</option>
+                <option>Atacama</option><option>Coquimbo</option><option>Valparaíso</option>
+                <option>Metropolitana de Santiago</option><option>Libertador General Bernardo O’Higgins</option>
+                <option>Maule</option><option>Ñuble</option><option>Biobío</option><option>La Araucanía</option>
+                <option>Los Ríos</option><option>Los Lagos</option><option>Aysén del General Carlos Ibáñez del Campo</option>
+                <option>Magallanes y de la Antártica Chilena</option>
+              </select>
+              <small class="field-error" id="region-error"></small>
+            </div>
+            <div class="form-field">
+              <label for="comuna">Comuna <span aria-hidden="true">*</span></label>
+              <input id="comuna" name="comuna" type="text" autocomplete="address-level2" maxlength="80" aria-describedby="comuna-error">
+              <small class="field-error" id="comuna-error"></small>
+            </div>
+            <div class="form-field form-field-wide">
+              <label for="indicaciones">Indicaciones para la entrega <span class="optional">(opcional)</span></label>
+              <textarea id="indicaciones" name="indicaciones" rows="3" maxlength="300" placeholder="Ej.: casa azul, llamar al llegar"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <button class="button button-primary submit-order" type="submit">Confirmar pedido</button>
+        <p class="form-footnote">Los campos con * son obligatorios. Este sitio demuestra el flujo de compra y no procesa pagos reales.</p>
+      </form>
+
+      <aside class="checkout-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Resumen de tu pedido</h2>
+        <div id="checkout-items" aria-live="polite"></div>
+        <div class="summary-line"><span>Productos</span><strong id="subtotal">$0</strong></div>
+        <div class="summary-line"><span>Entrega</span><strong id="delivery-cost">Por elegir</strong></div>
+        <div class="summary-line summary-total"><span>Total</span><strong id="order-total">$0</strong></div>
+      </aside>
+    </div>
+
+    <section class="checkout-result" id="checkout-success" hidden aria-live="polite">
+      <span class="success-mark" aria-hidden="true">✓</span>
+      <p class="eyebrow">PEDIDO REGISTRADO</p>
+      <h2>¡Gracias por elegirnos!</h2>
+      <p id="success-message">Guardamos los datos de tu pedido en este navegador.</p>
+      <div class="success-total">Total del pedido <strong id="success-total"></strong></div>
+      <a class="button button-primary" href="./index.html">Volver a la tienda <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="checkout-empty" id="checkout-empty" hidden>
+      <h2>No hay productos para comprar</h2>
+      <p>Agrega productos al carrito antes de completar tus datos de entrega.</p>
+      <a class="button button-primary" href="./index.html#productos">Explorar productos <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">✿</span><span class="brand-name">Mil Sabores<small>PASTELERÍA ARTESANAL</small></span></a>
+      <p>Hecho con cariño para compartir.</p>
+      <small>© <span id="current-year"></span> Pastelería Mil Sabores</small>
+    </div>
+  </footer>
+</body>
+</html>
